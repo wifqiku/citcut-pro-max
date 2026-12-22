@@ -1,0 +1,44 @@
+name: Import CITCUT source
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout destination
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Import authorized upstream source
+        run: |
+          git clone --depth 1 https://github.com/alex0402200-art/citcut.git /tmp/citcut-source
+          rsync -a --exclude='.git' /tmp/citcut-source/ ./
+          cat > README.md <<'EOF'
+          # CITCUT PRO MAX
+          **Next-generation Android Video Editor**
+
+          CITCUT PRO MAX is an independently maintained derivative of the CITCUT Android video editor.
+          The upstream project is included with the source owner's permission. Third-party libraries remain under their respective licenses.
+
+          ## Build
+          Open this repository in Android Studio and run the app configuration, or use:
+          `./gradlew assembleDebug`
+
+          ## Upstream
+          https://github.com/alex0402200-art/citcut
+          EOF
+          sed -i 's/android:label="citcut"/android:label="CITCUT PRO MAX"/' app/src/main/AndroidManifest.xml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "feat: import authorized CITCUT source as CITCUT PRO MAX"
+            git push origin HEAD:main
+          fi
