@@ -14,6 +14,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Vidio Editor"
+rootProject.name = "CITCUT PRO MAX"
 
 include(":app")
