@@ -42,3 +42,5 @@ jobs:
             git commit -m "feat: import authorized CITCUT source as CITCUT PRO MAX"
             git push origin HEAD:main
           fi
+
+# trigger import retry
