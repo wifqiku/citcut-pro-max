@@ -19,7 +19,7 @@ jobs:
       - name: Import authorized upstream source
         run: |
           git clone --depth 1 https://github.com/alex0402200-art/citcut.git /tmp/citcut-source
-          rsync -a --exclude='.git' /tmp/citcut-source/ ./
+          rsync -a --exclude='.git' --exclude='.github/***' /tmp/citcut-source/ ./
           cat > README.md <<'EOF'
           # CITCUT PRO MAX
           **Next-generation Android Video Editor**
